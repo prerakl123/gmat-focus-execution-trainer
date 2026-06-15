@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+
+<h1>Why was it wrong?</h1>
+<p class="muted small"><%= qtypeLabel %> · <%= stem ? stem.text : '' %></p>
+<p>One tap. This is the dataset that matters — be honest about <strong>careless</strong> vs genuinely <strong>stuck</strong> vs a real <strong>concept</strong> gap.</p>
+
+<form method="post" action="/api/attempts/<%= attempt.id %>/tag" id="tagForm">
+  <div class="tag-btns">
+    <button type="submit" name="cause" value="careless" class="danger">Careless<span class="num">[1] knew it, slipped</span></button>
+    <button type="submit" name="cause" value="stuck">Stuck<span class="num">[2] couldn't execute in time</span></button>
+    <button type="submit" name="cause" value="concept">Concept<span class="num">[3] real knowledge gap</span></button>
+  </div>
+</form>
+
+<script>
+  document.addEventListener('keydown', function(e){
+    var map = {'1':'careless','2':'stuck','3':'concept'};
+    if (map[e.key]) {
+      var btn = document.querySelector('button[value="'+map[e.key]+'"]');
+      if (btn) btn.click();
+    }
+  });
+</script>
+
+<%- include('partials/foot') %>

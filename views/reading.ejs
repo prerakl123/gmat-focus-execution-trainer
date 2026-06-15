@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+
+<div class="playbar">
+  <span class="mode"><%= modeLabel %></span>
+  <span class="timer" id="timer" data-cap="<%= readingCapS %>" data-mode="down">--</span>
+  <span class="meta">Reading phase</span>
+  <span class="spacer"></span>
+  <span class="meta">Bundle · Q<%= index %><% if (total) { %>/<%= total %><% } %></span>
+</div>
+
+<div class="panel">
+  <p class="small muted">Read the shared material below. This time is paid <strong>once</strong> for the whole set — then each attached question runs on its own cap. Click <strong>Ready</strong> when you've absorbed it.</p>
+
+  <% if (content && content.title) { %><h2><%= content.title %></h2><% } %>
+
+  <% if (content && content.passage) { %>
+    <div class="passage" style="max-height:none"><%= content.passage %></div>
+  <% } %>
+
+  <% if (content && content.sources) { %>
+    <div class="tabs" id="msrTabs">
+      <% content.sources.forEach(function(src, i){ %>
+        <div class="tab-btn <%= i===0 ? 'active' : '' %>" data-tab="<%= i %>"><%= src.tab %></div>
+      <% }) %>
+    </div>
+    <% content.sources.forEach(function(src, i){ %>
+      <div class="tab-panel" data-panel="<%= i %>" <%= i===0 ? '' : 'hidden' %>><%= src.body %></div>
+    <% }) %>
+  <% } %>
+</div>
+
+<form method="post" action="/session/<%= session.id %>/reading-done" id="readingForm">
+  <input type="hidden" name="bundle_id" value="<%= bundle.id %>" />
+  <input type="hidden" name="reading_presented_at" value="<%= presentedAt %>" />
+  <div class="actions">
+    <button type="submit" class="primary">Ready — start questions →</button>
+  </div>
+</form>
+
+<script src="/play.js"></script>
+<%- include('partials/foot') %>

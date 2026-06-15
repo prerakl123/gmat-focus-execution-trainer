@@ -1,0 +1,75 @@
+<%- include('partials/head') %>
+
+<h1>Start a training session</h1>
+<p class="muted">Accuracy first (no clock, kill careless errors) → Race (real budget) → short Overspeed (build margin). The careless-rate is the scoreboard, not the question count.</p>
+
+<% if (nudgeOverspeed) { %>
+  <div class="nudge">⚠ Your 7-day <strong>Race</strong> careless-rate is
+    <strong><%= (raceCareless.rate * 100).toFixed(0) %>%</strong>
+    (<%= raceCareless.attempts %> attempts). Drop careless errors in Race before training Overspeed.</div>
+<% } %>
+
+<form class="panel" method="post" action="/api/sessions" id="startForm">
+  <div class="flex">
+    <div>
+      <label for="mode">Mode</label>
+      <select name="mode" id="mode">
+        <option value="accuracy" selected>Accuracy — no clock</option>
+        <option value="race">Race — real caps</option>
+        <option value="overspeed">Overspeed — tighter caps</option>
+      </select>
+    </div>
+    <div>
+      <label for="scope">Scope</label>
+      <select name="scope" id="scope">
+        <option value="drill" selected>Drill — one question type</option>
+        <option value="mixed">Mixed — across types</option>
+        <option value="section">Section — full timed section</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="drillFields">
+    <label for="qtype_filter">Question type</label>
+    <select name="qtype_filter" id="qtype_filter">
+      <% qtypes.forEach(function(qt){ %>
+        <option value="<%= qt %>"><%= qtypeLabels[qt] %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div id="sectionFields" hidden>
+    <label for="section">Section</label>
+    <select name="section" id="section">
+      <% Object.keys(sections).forEach(function(s){ %>
+        <option value="<%= s %>"><%= s.replace('_',' ') %> — <%= sections[s].count %> q / <%= sections[s].minutes %> min</option>
+      <% }) %>
+    </select>
+    <p class="small muted">Note: the demo bank is small, so a section uses as many seeded questions as it can supply.</p>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="primary">Start session →</button>
+  </div>
+</form>
+
+<div class="panel">
+  <h2>How the modes train you</h2>
+  <ul class="small">
+    <li><strong>Accuracy</strong>: no cap. Rebuild a clean setup and stop careless slips. Use first and heavily.</li>
+    <li><strong>Race</strong>: real per-type budgets. Hitting the cap auto-advances and is logged as a timeout.</li>
+    <li><strong>Overspeed</strong>: deliberately tighter. Short doses to build the reflex to commit and move on.</li>
+  </ul>
+  <p class="small muted">Every wrong answer is tagged in one tap: careless / stuck / concept. Composite questions (RC, MSR) pay a one-time reading phase, then each attached question runs on its own cap.</p>
+</div>
+
+<script>
+  var scope = document.getElementById('scope');
+  function sync() {
+    document.getElementById('drillFields').hidden = scope.value !== 'drill';
+    document.getElementById('sectionFields').hidden = scope.value !== 'section';
+  }
+  scope.addEventListener('change', sync); sync();
+</script>
+
+<%- include('partials/foot') %>

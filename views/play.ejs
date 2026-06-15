@@ -1,0 +1,46 @@
+<%- include('partials/head') %>
+
+<div class="playbar">
+  <span class="mode"><%= modeLabel %></span>
+  <% if (capS) { %>
+    <span class="timer" id="timer" data-cap="<%= capS %>" data-mode="down">--</span>
+  <% } else { %>
+    <span class="timer" id="timer" data-mode="up">0:00</span>
+    <span class="meta">no cap</span>
+  <% } %>
+  <span class="spacer"></span>
+  <span class="meta">
+    <%= qtypeLabel %>
+    · Q<%= index %><% if (total) { %>/<%= total %><% } %>
+  </span>
+  <button type="button" id="flagBtn" class="btn">☆ Flag</button>
+</div>
+
+<% if (content && content.passage) { %>
+  <details class="panel" open>
+    <summary><strong><%= content.title || 'Passage' %></strong> (click to collapse)</summary>
+    <div class="passage" style="margin-top:10px"><%= content.passage %></div>
+  </details>
+<% } %>
+
+<form class="panel" method="post" action="/api/attempts" id="qForm" data-format="<%= question.format %>">
+  <input type="hidden" name="session_id" value="<%= session.id %>" />
+  <input type="hidden" name="question_id" value="<%= question.id %>" />
+  <input type="hidden" name="presented_at" value="<%= presentedAt %>" />
+  <input type="hidden" name="answer_json" id="answerJson" />
+  <input type="hidden" name="bailed" id="bailedField" value="" />
+  <input type="hidden" name="flagged" id="flaggedField" value="0" />
+
+  <div class="answer-area">
+    <%- include('formats/' + question.format) %>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="primary" id="submitBtn">Submit & next →</button>
+    <button type="button" class="danger" id="bailBtn" title="Flag and guess: abandon this time-sink">Bail (skip)</button>
+    <button type="submit" class="btn small" id="endBtn" formaction="/api/sessions/<%= session.id %>/end" formnovalidate>End session</button>
+  </div>
+</form>
+
+<script src="/play.js"></script>
+<%- include('partials/foot') %>

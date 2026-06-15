@@ -1,0 +1,13 @@
+<%
+  // Renders figure(s) attached to a stem. Supports a single `stem.image` (string)
+  // and/or `stem.images` (array of strings). Paths are served from /public
+  // (e.g. "/figures/q123.png" -> public/figures/q123.png).
+  var __imgs = [];
+  if (typeof stem !== 'undefined' && stem) {
+    if (stem.image) __imgs.push(stem.image);
+    if (Array.isArray(stem.images)) __imgs = __imgs.concat(stem.images);
+  }
+%>
+<% __imgs.forEach(function(src){ %>
+  <img class="stem-media" src="<%= src %>" alt="figure" loading="lazy" />
+<% }) %>

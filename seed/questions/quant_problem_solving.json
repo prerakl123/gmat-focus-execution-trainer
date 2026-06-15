@@ -1,0 +1,77 @@
+[
+  {
+    "external_id": "q_ps_0001",
+    "section": "quant",
+    "qtype": "quant_problem_solving",
+    "format": "mcq_single",
+    "difficulty": "easy",
+    "stem_json": { "text": "If 3x - 7 = 2x + 5, what is the value of x?" },
+    "options_json": { "choices": [
+      { "id": "A", "text": "2" },
+      { "id": "B", "text": "5" },
+      { "id": "C", "text": "10" },
+      { "id": "D", "text": "12" },
+      { "id": "E", "text": "14" }
+    ] },
+    "correct_json": { "choice": "D" },
+    "explanation": "3x - 2x = 5 + 7 -> x = 12.",
+    "source": "example"
+  },
+  {
+    "external_id": "q_ps_0002",
+    "section": "quant",
+    "qtype": "quant_problem_solving",
+    "format": "mcq_single",
+    "difficulty": "medium",
+    "stem_json": { "text": "A store marks up a $40 item by 25%, then offers a 20% discount on the marked price. What is the final price?" },
+    "options_json": { "choices": [
+      { "id": "A", "text": "$36" },
+      { "id": "B", "text": "$40" },
+      { "id": "C", "text": "$44" },
+      { "id": "D", "text": "$48" },
+      { "id": "E", "text": "$50" }
+    ] },
+    "correct_json": { "choice": "B" },
+    "explanation": "Marked price = 40 * 1.25 = 50. After 20% off: 50 * 0.8 = 40.",
+    "source": "example"
+  },
+  {
+    "external_id": "q_ps_0003",
+    "section": "quant",
+    "qtype": "quant_problem_solving",
+    "format": "mcq_single",
+    "difficulty": "medium",
+    "stem_json": { "text": "If the average (arithmetic mean) of 5 consecutive integers is 17, what is the largest of the integers?" },
+    "options_json": { "choices": [
+      { "id": "A", "text": "15" },
+      { "id": "B", "text": "17" },
+      { "id": "C", "text": "18" },
+      { "id": "D", "text": "19" },
+      { "id": "E", "text": "21" }
+    ] },
+    "correct_json": { "choice": "D" },
+    "explanation": "Middle integer = mean = 17, so the integers are 15,16,17,18,19. Largest = 19.",
+    "source": "example"
+  },
+  {
+    "external_id": "q_ps_eq_demo",
+    "section": "quant",
+    "qtype": "quant_problem_solving",
+    "format": "mcq_single",
+    "difficulty": "medium",
+    "stem_json": {
+      "text": "A right triangle has area \\( A = \\tfrac{1}{2} b h \\). The two roots of \\( x^2 - 5x + 6 = 0 \\) are the base and height. What is the area? (Demo question: shows inline equations and an attached figure.)",
+      "image": "/figures/q_ps_eq_demo.svg"
+    },
+    "options_json": { "choices": [
+      { "id": "A", "text": "\\( 3 \\)" },
+      { "id": "B", "text": "\\( 6 \\)" },
+      { "id": "C", "text": "\\( 12 \\)" },
+      { "id": "D", "text": "\\( 24 \\)" },
+      { "id": "E", "text": "\\( 36 \\)" }
+    ] },
+    "correct_json": { "choice": "A" },
+    "explanation": "Roots of \\(x^2-5x+6=0\\) are 2 and 3. Base = 2, height = 3, area = \\(\\tfrac{1}{2}\\cdot 2 \\cdot 3 = 3\\).",
+    "source": "example"
+  }
+]

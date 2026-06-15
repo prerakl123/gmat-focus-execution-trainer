@@ -1,0 +1,10 @@
+{
+  "quant_problem_solving":        { "race": 120, "overspeed": 100 },
+  "verbal_critical_reasoning":    { "race": 110, "overspeed": 95 },
+  "verbal_reading_comprehension": { "race": 60,  "overspeed": 50, "reading_cap_short": 130, "reading_cap_long": 200 },
+  "di_data_sufficiency":          { "race": 120, "overspeed": 100 },
+  "di_two_part_analysis":         { "race": 165, "overspeed": 140 },
+  "di_table_analysis":            { "race": 135, "overspeed": 115 },
+  "di_graphics_interpretation":   { "race": 135, "overspeed": 115 },
+  "di_multi_source_reasoning":    { "race": 90,  "overspeed": 75, "reading_cap": 120 }
+}

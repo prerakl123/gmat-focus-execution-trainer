@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+
+<% var correctYes = attempt.is_correct === 1; %>
+<div class="verdict <%= correctYes ? 'good' : 'bad' %>">
+  <%= correctYes ? '✓ Correct' : '✗ Incorrect' %>
+  <% if (attempt.cause_tag && attempt.cause_tag !== 'clean') { %>
+    <span class="pill"><%= attempt.cause_tag %></span>
+  <% } %>
+</div>
+
+<div class="panel">
+  <p class="small muted"><%= qtypeLabel %> · <%= attempt.time_taken_s.toFixed(1) %>s
+    <% if (attempt.cap_s) { %>(cap <%= attempt.cap_s %>s)<% } %></p>
+  <div class="stem"><%= stem ? stem.text : '' %></div>
+
+  <p><strong>Your answer:</strong> <code><%= answer ? JSON.stringify(answer) : '(none)' %></code></p>
+  <p><strong>Correct answer:</strong> <code><%= JSON.stringify(correct) %></code></p>
+
+  <% if (question.explanation) { %>
+    <h2>Explanation</h2>
+    <p><%= question.explanation %></p>
+  <% } %>
+</div>
+
+<div class="actions">
+  <a class="btn primary" href="/session/<%= sessionId %>/play" id="nextBtn">Next →</a>
+  <a class="btn small" href="/session/<%= sessionId %>/summary">End &amp; see summary</a>
+</div>
+
+<script>
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') { document.getElementById('nextBtn').click(); }
+  });
+</script>
+
+<%- include('partials/foot') %>

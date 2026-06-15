@@ -1,0 +1,38 @@
+[
+  {
+    "external_id": "q_cr_0001",
+    "section": "verbal",
+    "qtype": "verbal_critical_reasoning",
+    "format": "mcq_single",
+    "difficulty": "medium",
+    "stem_json": { "text": "City planners argue that adding a new bus line will reduce traffic congestion downtown, because residents will switch from cars to buses. Which of the following, if true, most weakens the planners' argument?" },
+    "options_json": { "choices": [
+      { "id": "A", "text": "The new bus line would run only during weekday rush hours." },
+      { "id": "B", "text": "Most downtown traffic consists of vehicles passing through, driven by people who live outside the city." },
+      { "id": "C", "text": "The city has successfully added bus lines in residential neighborhoods before." },
+      { "id": "D", "text": "Bus fares would be lower than the cost of downtown parking." },
+      { "id": "E", "text": "Surveys show residents are generally satisfied with public transit." }
+    ] },
+    "correct_json": { "choice": "B" },
+    "explanation": "If most traffic is pass-through drivers from outside the city, getting residents onto buses would not reduce that congestion.",
+    "source": "example"
+  },
+  {
+    "external_id": "q_cr_0002",
+    "section": "verbal",
+    "qtype": "verbal_critical_reasoning",
+    "format": "mcq_single",
+    "difficulty": "medium",
+    "stem_json": { "text": "A company found that employees who take all of their vacation days are more productive than those who do not. The company concludes that requiring employees to take all vacation days will raise overall productivity. The conclusion depends on which assumption?" },
+    "options_json": { "choices": [
+      { "id": "A", "text": "Employees enjoy taking vacation." },
+      { "id": "B", "text": "Productivity is the company's only goal." },
+      { "id": "C", "text": "Taking vacation contributes to productivity, rather than productive employees simply being more willing to take vacation." },
+      { "id": "D", "text": "All employees currently have unused vacation days." },
+      { "id": "E", "text": "Competitors offer similar vacation policies." }
+    ] },
+    "correct_json": { "choice": "C" },
+    "explanation": "The argument assumes causation in the right direction; if productive people merely take more vacation, forcing vacation would not help.",
+    "source": "example"
+  }
+]

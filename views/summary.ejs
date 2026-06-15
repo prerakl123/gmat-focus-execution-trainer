@@ -1,0 +1,59 @@
+<%- include('partials/head') %>
+
+<h1>Session summary</h1>
+<p class="muted"><%= modeLabel %> mode · <%= session.scope %><% if (session.section) { %> · <%= session.section.replace('_',' ') %><% } %></p>
+
+<div class="panel flex">
+  <div>
+    <div class="small muted">Accuracy (answered)</div>
+    <div style="font-size:24px;font-weight:700">
+      <%= answeredCount ? Math.round(100*correct/answeredCount) + '%' : '—' %>
+    </div>
+    <div class="small muted"><%= correct %>/<%= answeredCount %> correct</div>
+  </div>
+  <div>
+    <div class="small muted">Careless</div>
+    <div style="font-size:24px;font-weight:700" class="<%= careless > 0 ? 'rate-bad' : 'rate-good' %>"><%= careless %></div>
+    <div class="small muted">the scoreboard</div>
+  </div>
+  <div>
+    <div class="small muted">Timeouts</div>
+    <div style="font-size:24px;font-weight:700"><%= timeout %></div>
+  </div>
+  <div>
+    <div class="small muted">Bailed</div>
+    <div style="font-size:24px;font-weight:700"><%= bailed %></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Per-question</h2>
+  <table class="stats">
+    <thead><tr><th>#</th><th>Type</th><th>Result</th><th>Time</th><th>Cap</th><th>Cause</th></tr></thead>
+    <tbody>
+      <% rows.forEach(function(r, i){ var a = r.attempt; %>
+        <tr>
+          <td><%= i+1 %></td>
+          <td><%= r.label %></td>
+          <td>
+            <% if (a.bailed === 1) { %><span class="pill bail">bailed</span>
+            <% } else if (a.is_correct === 1) { %><span class="pill correct">correct</span>
+            <% } else if (a.is_correct === 0) { %><span class="pill wrong">wrong</span>
+            <% } else { %><span class="pill timeout">no answer</span><% } %>
+          </td>
+          <td><%= a.time_taken_s.toFixed(1) %>s<% if (a.reading_time_s != null) { %> <span class="small muted">(+<%= a.reading_time_s.toFixed(0) %>s read)</span><% } %></td>
+          <td><%= a.cap_s ? a.cap_s + 's' : '—' %><% if (a.capped === 1) { %> ⏱<% } %></td>
+          <td><%= a.cause_tag || '—' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="actions">
+  <a class="btn primary" href="/">New session</a>
+  <a class="btn" href="/session/<%= session.id %>/review">Review &amp; edit</a>
+  <a class="btn" href="/analytics">Analytics →</a>
+</div>
+
+<%- include('partials/foot') %>

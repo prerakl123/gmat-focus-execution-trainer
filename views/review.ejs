@@ -1,0 +1,59 @@
+<%- include('partials/head') %>
+
+<h1>Review &amp; edit</h1>
+<p class="muted small">Mirrors the real test's end-of-section review: bookmark questions and edit up to <strong>3</strong> answers. (Edits re-grade immediately.)</p>
+<% if (error === 'limit') { %>
+  <div class="nudge">You've used all 3 edits for this session.</div>
+<% } %>
+
+<% rows.forEach(function(r, i){ var a = r.attempt; %>
+  <div class="panel">
+    <div class="actions" style="margin:0 0 8px">
+      <strong>Q<%= i+1 %></strong>
+      <span class="pill"><%= r.label %></span>
+      <% if (a.is_correct === 1) { %><span class="pill correct">correct</span>
+      <% } else if (a.is_correct === 0) { %><span class="pill wrong">wrong</span>
+      <% } else { %><span class="pill timeout">no answer</span><% } %>
+      <% if (a.bailed === 1) { %><span class="pill bail">bailed</span><% } %>
+      <span class="spacer"></span>
+      <button type="button" class="btn small flagToggle" data-id="<%= a.id %>"><%= a.flagged === 1 ? '★ Flagged' : '☆ Flag' %></button>
+    </div>
+
+    <form method="post" action="/api/attempts/<%= a.id %>/edit" class="editForm" data-format="<%= r.question.format %>">
+      <input type="hidden" name="answer_json" class="answerJson" />
+      <div class="answer-area">
+        <%- include('formats/' + r.question.format, { stem: r.stem, options: r.options, content: null }) %>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn">Save edit</button>
+        <span class="small muted">Previous: <code><%= r.answer ? JSON.stringify(r.answer) : '(none)' %></code></span>
+      </div>
+    </form>
+  </div>
+<% }) %>
+
+<div class="actions">
+  <a class="btn primary" href="/analytics">Analytics →</a>
+  <a class="btn" href="/">New session</a>
+</div>
+
+<script src="/play.js"></script>
+<script>
+  // Serialize each edit form's answer area on submit.
+  document.querySelectorAll('.editForm').forEach(function(form){
+    form.addEventListener('submit', function(){
+      var area = form.querySelector('.answer-area');
+      form.querySelector('.answerJson').value = JSON.stringify(window.serializeAnswerArea(area));
+    });
+  });
+  // Flag toggles via fetch.
+  document.querySelectorAll('.flagToggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      fetch('/api/attempts/' + btn.dataset.id + '/flag', { method: 'POST' })
+        .then(function(r){ return r.json(); })
+        .then(function(d){ btn.textContent = d.flagged ? '★ Flagged' : '☆ Flag'; });
+    });
+  });
+</script>
+
+<%- include('partials/foot') %>

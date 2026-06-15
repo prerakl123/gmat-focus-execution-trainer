@@ -1,0 +1,22 @@
+<div class="stem"><%= stem.text %></div>
+<%- include('../partials/stemmedia') %>
+<div class="ds-statements">
+  <ol>
+    <% (stem.statements || []).forEach(function(s){ %>
+      <li><%= s %></li>
+    <% }) %>
+  </ol>
+</div>
+<% var dsChoices = [
+  {id:'A', text:'Statement (1) ALONE is sufficient, but (2) alone is not.'},
+  {id:'B', text:'Statement (2) ALONE is sufficient, but (1) alone is not.'},
+  {id:'C', text:'BOTH statements TOGETHER are sufficient, but NEITHER alone is.'},
+  {id:'D', text:'EACH statement ALONE is sufficient.'},
+  {id:'E', text:'Statements (1) and (2) TOGETHER are NOT sufficient.'}
+]; %>
+<% dsChoices.forEach(function(c){ %>
+  <label class="choice">
+    <input type="radio" name="choice" value="<%= c.id %>" />
+    <strong><%= c.id %>.</strong> <%= c.text %>
+  </label>
+<% }) %>

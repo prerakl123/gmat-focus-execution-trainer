@@ -1,0 +1,121 @@
+<%- include('partials/head') %>
+
+<h1>Analytics</h1>
+<p class="muted small">The <strong>careless-rate</strong> is the scoreboard. Can you hold pace (median time ≤ cap) while driving careless toward zero?</p>
+
+<% if (nudgeOverspeed) { %>
+  <div class="nudge">⚠ 7-day Race careless-rate is <strong><%= (raceCareless.rate*100).toFixed(0) %>%</strong> — drop it before training Overspeed.</div>
+<% } %>
+
+<form class="panel" method="get" action="/analytics">
+  <div class="flex">
+    <div>
+      <label>Mode</label>
+      <select name="mode">
+        <option value="">All</option>
+        <% ['accuracy','race','overspeed'].forEach(function(m){ %>
+          <option value="<%= m %>" <%= filter.mode===m?'selected':'' %>><%= m %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div><label>From</label><input type="date" name="from" value="<%= filter.from||'' %>" /></div>
+    <div><label>To</label><input type="date" name="to" value="<%= filter.to||'' %>" /></div>
+    <div style="display:flex;align-items:flex-end"><button class="primary" type="submit">Apply</button></div>
+  </div>
+</form>
+
+<div class="panel">
+  <h2>By question type</h2>
+  <table class="stats">
+    <thead><tr>
+      <th>Type</th><th>Attempts</th><th>Accuracy</th><th>Median time</th>
+      <th>Careless</th><th>Timeout</th><th>Bail</th>
+    </tr></thead>
+    <tbody>
+      <% function rateClass(p){ if(p==null) return ''; return p>=15?'rate-bad':(p>=7?'rate-mid':'rate-good'); } %>
+      <% stats.forEach(function(s){ %>
+        <tr>
+          <td><%= s.label %></td>
+          <td><%= s.attempts %></td>
+          <td><%= s.accuracyPct==null?'—':s.accuracyPct.toFixed(0)+'%' %></td>
+          <td><%= s.medianTimeS==null?'—':s.medianTimeS.toFixed(0)+'s' %></td>
+          <td class="<%= rateClass(s.carelessRatePct) %>"><%= s.carelessRatePct==null?'—':s.carelessRatePct.toFixed(0)+'%' %></td>
+          <td><%= s.timeoutRatePct==null?'—':s.timeoutRatePct.toFixed(0)+'%' %></td>
+          <td><%= s.bailRatePct==null?'—':s.bailRatePct.toFixed(0)+'%' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="flex">
+  <div class="panel">
+    <h2>Resurfacing priority (weak types)</h2>
+    <table class="stats">
+      <thead><tr><th>Type</th><th>Avg priority</th><th>Seen</th><th>Wrong</th></tr></thead>
+      <tbody>
+        <% priorities.forEach(function(p){ %>
+          <tr><td><%= qtypeLabels[p.qtype] || p.qtype %></td>
+            <td><%= p.avg_priority.toFixed(2) %></td>
+            <td><%= p.total_seen %></td><td><%= p.total_wrong %></td></tr>
+        <% }) %>
+        <% if (priorities.length === 0) { %><tr><td colspan="4" class="muted">No data yet.</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Bailed but reachable</h2>
+    <p class="small muted">Of questions you bailed, how many you later got right in Accuracy mode. High % = you may be bailing too early.</p>
+    <table class="stats">
+      <thead><tr><th>Type</th><th>Bailed</th><th>Later correct</th><th>Reachable</th></tr></thead>
+      <tbody>
+        <% reachable.forEach(function(r){ %>
+          <tr><td><%= r.label %></td><td><%= r.bailedQuestions %></td>
+            <td><%= r.laterCorrectInAccuracy %></td>
+            <td><%= r.reachablePct==null?'—':r.reachablePct.toFixed(0)+'%' %></td></tr>
+        <% }) %>
+        <% if (reachable.length === 0) { %><tr><td colspan="4" class="muted">No bailed questions yet.</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Careless-rate trend (overall, by day)</h2>
+  <%
+    var byDay = {};
+    trend.forEach(function(t){
+      var d = byDay[t.day] || {att:0, car:0};
+      d.att += t.attempts;
+      d.car += (t.carelessPct==null?0:t.carelessPct/100*t.attempts);
+      byDay[t.day] = d;
+    });
+    var days = Object.keys(byDay).sort();
+    var pts = days.map(function(d){ return { day:d, pct: byDay[d].att? 100*byDay[d].car/byDay[d].att : 0 }; });
+    var W=760, H=180, padL=36, padB=24, padT=10, padR=10;
+    var iw = W-padL-padR, ih = H-padT-padB;
+    function x(i){ return padL + (pts.length<=1?iw/2:(i*(iw/(pts.length-1)))); }
+    function y(p){ return padT + ih - (p/100*ih); }
+  %>
+  <% if (pts.length === 0) { %>
+    <p class="muted">No attempts yet — run a few sessions to see the trend.</p>
+  <% } else { %>
+    <svg width="<%= W %>" height="<%= H %>" style="max-width:100%">
+      <line x1="<%= padL %>" y1="<%= padT %>" x2="<%= padL %>" y2="<%= padT+ih %>" stroke="#ccc"/>
+      <line x1="<%= padL %>" y1="<%= padT+ih %>" x2="<%= padL+iw %>" y2="<%= padT+ih %>" stroke="#ccc"/>
+      <text x="4" y="<%= padT+6 %>" font-size="10" fill="#888">100%</text>
+      <text x="10" y="<%= padT+ih %>" font-size="10" fill="#888">0%</text>
+      <% if (pts.length>1) { %>
+        <polyline fill="none" stroke="#2f6fdc" stroke-width="2"
+          points="<%= pts.map(function(p,i){ return x(i)+','+y(p.pct); }).join(' ') %>" />
+      <% } %>
+      <% pts.forEach(function(p,i){ %>
+        <circle cx="<%= x(i) %>" cy="<%= y(p.pct) %>" r="3" fill="#2f6fdc" />
+        <text x="<%= x(i) %>" y="<%= padT+ih+14 %>" font-size="9" fill="#888" text-anchor="middle"><%= p.day.slice(5) %></text>
+      <% }) %>
+    </svg>
+  <% } %>
+</div>
+
+<%- include('partials/foot') %>

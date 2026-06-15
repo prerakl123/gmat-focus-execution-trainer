@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> · GMAT Trainer</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    // Inline math: \( ... \)   Display math: \[ ... \]
+    // NOTE: single-$ is intentionally NOT a delimiter so dollar amounts ($40) render literally.
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="/vendor/mathjax/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="/">⏱ Execution Trainer</a>
+    <a href="/">Train</a>
+    <a href="/analytics">Analytics</a>
+    <a href="/caps">Caps</a>
+  </nav>
+  <div class="wrap">

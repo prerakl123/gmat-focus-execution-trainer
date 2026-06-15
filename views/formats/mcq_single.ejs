@@ -1,0 +1,8 @@
+<div class="stem"><%= stem.text %></div>
+<%- include('../partials/stemmedia') %>
+<% (options && options.choices ? options.choices : []).forEach(function(c){ %>
+  <label class="choice">
+    <input type="radio" name="choice" value="<%= c.id %>" />
+    <strong><%= c.id %>.</strong> <%= c.text %>
+  </label>
+<% }) %>

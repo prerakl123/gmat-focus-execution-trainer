@@ -1,0 +1,36 @@
+[
+  {
+    "external_id": "q_ds_0001",
+    "section": "data_insights",
+    "qtype": "di_data_sufficiency",
+    "format": "data_sufficiency",
+    "difficulty": "medium",
+    "stem_json": {
+      "text": "What is the value of the integer n?",
+      "statements": [
+        "n is a prime number between 20 and 30.",
+        "n is one less than a multiple of 4."
+      ]
+    },
+    "correct_json": { "choice": "C" },
+    "explanation": "(1) alone: n is 23 or 29 - not sufficient. (2) alone: many values - not sufficient. Together: of 23 and 29, only 23 is one less than a multiple of 4 (24). Sufficient.",
+    "source": "example"
+  },
+  {
+    "external_id": "q_ds_0002",
+    "section": "data_insights",
+    "qtype": "di_data_sufficiency",
+    "format": "data_sufficiency",
+    "difficulty": "medium",
+    "stem_json": {
+      "text": "Is x > 0?",
+      "statements": [
+        "x^2 = 9",
+        "x^3 = 27"
+      ]
+    },
+    "correct_json": { "choice": "B" },
+    "explanation": "(1): x = 3 or -3, not sufficient. (2): x = 3 only, so x > 0. Sufficient alone.",
+    "source": "example"
+  }
+]

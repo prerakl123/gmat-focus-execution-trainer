@@ -1,0 +1,31 @@
+<div class="stem"><%= stem.text %></div>
+<%- include('../partials/stemmedia') %>
+<% var t = stem.table || {columns:[], rows:[]}; %>
+<table class="data sortable">
+  <thead>
+    <tr>
+      <% t.columns.forEach(function(col, i){ %>
+        <th class="sortable" data-col="<%= i %>"><%= col %></th>
+      <% }) %>
+    </tr>
+  </thead>
+  <tbody>
+    <% t.rows.forEach(function(row){ %>
+      <tr><% row.forEach(function(cell){ %><td><%= cell %></td><% }) %></tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<table class="data">
+  <thead><tr><th>Statement</th><th>True</th><th>False</th></tr></thead>
+  <tbody>
+    <% (stem.statements || []).forEach(function(s){ %>
+      <tr>
+        <td><%= s.text %></td>
+        <td style="text-align:center"><input type="radio" name="<%= s.id %>" value="true" /></td>
+        <td style="text-align:center"><input type="radio" name="<%= s.id %>" value="false" /></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<p class="small muted">Click a column header to sort the data table.</p>

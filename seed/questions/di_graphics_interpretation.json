@@ -1,0 +1,40 @@
+[
+  {
+    "external_id": "q_gi_0001",
+    "section": "data_insights",
+    "qtype": "di_graphics_interpretation",
+    "format": "graphics_interpretation",
+    "difficulty": "medium",
+    "stem_json": {
+      "text": "The bar chart shows monthly website visitors (in thousands) for January through May. Use the drop-down menus to complete each statement based on the chart.",
+      "image": "/charts/gi_0001.svg",
+      "blanks": [
+        {
+          "id": "blank1",
+          "prefix": "The month with the greatest number of visitors was",
+          "suffix": ".",
+          "options": [
+            { "id": "jan", "text": "January" },
+            { "id": "mar", "text": "March" },
+            { "id": "apr", "text": "April" },
+            { "id": "may", "text": "May" }
+          ]
+        },
+        {
+          "id": "blank2",
+          "prefix": "From March to April, the number of visitors increased by approximately",
+          "suffix": "thousand.",
+          "options": [
+            { "id": "o10", "text": "10" },
+            { "id": "o15", "text": "15" },
+            { "id": "o25", "text": "25" },
+            { "id": "o40", "text": "40" }
+          ]
+        }
+      ]
+    },
+    "correct_json": { "blank1": "apr", "blank2": "o25" },
+    "explanation": "April is tallest at 40k. March = 15k, April = 40k, so the increase is about 25k.",
+    "source": "example"
+  }
+]

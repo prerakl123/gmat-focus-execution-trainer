@@ -1,0 +1,25 @@
+[
+  {
+    "external_id": "q_tpa_0001",
+    "section": "data_insights",
+    "qtype": "di_two_part_analysis",
+    "format": "two_part_analysis",
+    "difficulty": "medium",
+    "stem_json": {
+      "text": "A bakery sells muffins for $3 each and cookies for $2 each. On a certain day it sold a total of 50 items for $130. Select the number of muffins sold and the number of cookies sold. Make only one selection in each column.",
+      "columns": [
+        { "id": "col1", "label": "Muffins" },
+        { "id": "col2", "label": "Cookies" }
+      ]
+    },
+    "options_json": { "rows": [
+      { "id": "r10", "text": "10" },
+      { "id": "r20", "text": "20" },
+      { "id": "r30", "text": "30" },
+      { "id": "r40", "text": "40" }
+    ] },
+    "correct_json": { "col1": "r30", "col2": "r20" },
+    "explanation": "3m + 2c = 130 and m + c = 50 -> m = 30, c = 20.",
+    "source": "example"
+  }
+]

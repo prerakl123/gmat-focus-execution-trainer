@@ -1,0 +1,51 @@
+{
+  "bundle": {
+    "external_id": "b_rc_0001",
+    "section": "verbal",
+    "bundle_type": "reading_comprehension",
+    "reading_cap_s": 130,
+    "content_json": {
+      "word_count": 178,
+      "title": "Coral Reefs and Symbiosis",
+      "passage": "Coral reefs, among the most biologically productive ecosystems on Earth, owe much of their success to a partnership invisible to the casual observer. The reef-building corals are animals, but within their tissues live microscopic algae called zooxanthellae. Through photosynthesis, these algae convert sunlight into energy, sharing the products with their coral hosts; in return, the coral provides the algae with shelter and a steady supply of nutrients. This mutually beneficial arrangement allows corals to thrive in the clear, nutrient-poor waters of tropical seas, where few other organisms could build such elaborate structures.\n\nYet the partnership is fragile. When water temperatures rise even slightly above normal for sustained periods, the corals expel their algae, a phenomenon known as bleaching. Deprived of their primary energy source, the corals weaken and, if conditions do not improve, eventually die. Because the algae are also responsible for the corals' vivid colors, a bleached reef appears ghostly white. Scientists warn that as ocean temperatures climb, bleaching events are becoming more frequent and severe, threatening reef ecosystems worldwide."
+    }
+  },
+  "questions": [
+    {
+      "external_id": "q_rc_0001_a",
+      "section": "verbal",
+      "qtype": "verbal_reading_comprehension",
+      "format": "mcq_single",
+      "bundle_order": 1,
+      "stem_json": { "text": "The primary purpose of the passage is to" },
+      "options_json": { "choices": [
+        { "id": "A", "text": "describe a symbiotic relationship and explain a threat to it" },
+        { "id": "B", "text": "argue that coral reefs are the most important marine ecosystem" },
+        { "id": "C", "text": "compare two competing theories of coral growth" },
+        { "id": "D", "text": "propose a solution to the problem of coral bleaching" },
+        { "id": "E", "text": "criticize scientists for failing to protect reefs" }
+      ] },
+      "correct_json": { "choice": "A" },
+      "explanation": "The passage explains the coral-algae symbiosis, then describes bleaching as a threat to it.",
+      "source": "example"
+    },
+    {
+      "external_id": "q_rc_0001_b",
+      "section": "verbal",
+      "qtype": "verbal_reading_comprehension",
+      "format": "mcq_single",
+      "bundle_order": 2,
+      "stem_json": { "text": "According to the passage, the zooxanthellae provide corals with" },
+      "options_json": { "choices": [
+        { "id": "A", "text": "shelter from predators" },
+        { "id": "B", "text": "energy produced through photosynthesis" },
+        { "id": "C", "text": "protection from rising temperatures" },
+        { "id": "D", "text": "a supply of nutrients from the water" },
+        { "id": "E", "text": "resistance to disease" }
+      ] },
+      "correct_json": { "choice": "B" },
+      "explanation": "The algae photosynthesize and share the energy products with their coral hosts.",
+      "source": "example"
+    }
+  ]
+}

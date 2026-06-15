@@ -1,0 +1,62 @@
+{
+  "bundle": {
+    "external_id": "b_msr_0001",
+    "section": "data_insights",
+    "bundle_type": "multi_source_reasoning",
+    "reading_cap_s": 120,
+    "content_json": {
+      "sources": [
+        {
+          "tab": "Email",
+          "body": "From: Operations Manager\nTo: Team\nSubject: Q3 Shipping\n\nOur warehouse ships to three zones: A, B, and C. Standard shipping takes 5 business days to Zone A, 7 to Zone B, and 10 to Zone C. Express shipping halves these times (rounding up) for an extra $15 per order."
+        },
+        {
+          "tab": "Pricing",
+          "body": "Standard shipping is free on orders over $50; otherwise it costs $6. Express shipping adds $15 to any order regardless of order value. Orders placed after 2 PM ship the following business day."
+        },
+        {
+          "tab": "Order Log",
+          "body": "Order #4471: $72 order to Zone C, placed 11 AM, express requested.\nOrder #4472: $40 order to Zone A, placed 3 PM, standard.\nOrder #4473: $90 order to Zone B, placed 9 AM, standard."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "external_id": "q_msr_0001_a",
+      "section": "data_insights",
+      "qtype": "di_multi_source_reasoning",
+      "format": "multi_source_reasoning",
+      "bundle_order": 1,
+      "stem_json": { "text": "What was the total shipping charge for Order #4471?" },
+      "options_json": { "choices": [
+        { "id": "A", "text": "$0" },
+        { "id": "B", "text": "$6" },
+        { "id": "C", "text": "$15" },
+        { "id": "D", "text": "$21" },
+        { "id": "E", "text": "$30" }
+      ] },
+      "correct_json": { "choice": "C" },
+      "explanation": "Order is $72 (>$50) so standard shipping is free; express adds $15. Total shipping = $15.",
+      "source": "example"
+    },
+    {
+      "external_id": "q_msr_0001_b",
+      "section": "data_insights",
+      "qtype": "di_multi_source_reasoning",
+      "format": "multi_source_reasoning",
+      "bundle_order": 2,
+      "stem_json": { "text": "Order #4471 was placed at 11 AM with express shipping to Zone C. In how many business days (from the next shipping day) will it arrive?" },
+      "options_json": { "choices": [
+        { "id": "A", "text": "3" },
+        { "id": "B", "text": "5" },
+        { "id": "C", "text": "7" },
+        { "id": "D", "text": "10" },
+        { "id": "E", "text": "11" }
+      ] },
+      "correct_json": { "choice": "B" },
+      "explanation": "Zone C standard is 10 days; express halves it (rounding up) to 5 business days. Placed at 11 AM (before 2 PM) so it ships same day's cycle.",
+      "source": "example"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<div class="stem"><%= stem.text %></div>
+<%- include('../partials/stemmedia') %>
+<% (stem.blanks || []).forEach(function(bl){ %>
+  <div class="blank-line">
+    <%= bl.prefix %>
+    <select name="<%= bl.id %>">
+      <option value="">— select —</option>
+      <% (bl.options || []).forEach(function(o){ %>
+        <option value="<%= o.id %>"><%= o.text %></option>
+      <% }) %>
+    </select>
+    <%= bl.suffix || '' %>
+  </div>
+<% }) %>

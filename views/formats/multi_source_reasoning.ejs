@@ -1,0 +1,18 @@
+<% var sources = (content && content.sources) ? content.sources : []; %>
+<div class="tabs" id="msrTabs">
+  <% sources.forEach(function(src, i){ %>
+    <div class="tab-btn <%= i===0 ? 'active' : '' %>" data-tab="<%= i %>"><%= src.tab %></div>
+  <% }) %>
+</div>
+<% sources.forEach(function(src, i){ %>
+  <div class="tab-panel" data-panel="<%= i %>" <%= i===0 ? '' : 'hidden' %>><%= src.body %></div>
+<% }) %>
+
+<div class="stem" style="margin-top:16px"><%= stem.text %></div>
+<%- include('../partials/stemmedia') %>
+<% (options && options.choices ? options.choices : []).forEach(function(c){ %>
+  <label class="choice">
+    <input type="radio" name="choice" value="<%= c.id %>" />
+    <strong><%= c.id %>.</strong> <%= c.text %>
+  </label>
+<% }) %>

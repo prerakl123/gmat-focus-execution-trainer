@@ -1,0 +1,29 @@
+[
+  {
+    "external_id": "q_ta_0001",
+    "section": "data_insights",
+    "qtype": "di_table_analysis",
+    "format": "table_analysis",
+    "difficulty": "medium",
+    "stem_json": {
+      "text": "The table shows quarterly revenue (in $ thousands) for four regional offices. Sort the table as needed, then indicate whether each statement is True or False.",
+      "table": {
+        "columns": ["Office", "Q1", "Q2", "Q3", "Q4"],
+        "rows": [
+          ["North", 120, 135, 150, 160],
+          ["South", 200, 180, 190, 175],
+          ["East", 90, 110, 130, 145],
+          ["West", 160, 165, 158, 170]
+        ]
+      },
+      "statements": [
+        { "id": "s1", "text": "The North office's revenue increased every quarter." },
+        { "id": "s2", "text": "The South office had the highest Q1 revenue of any office." },
+        { "id": "s3", "text": "The East office's Q4 revenue exceeded its Q1 revenue by more than 50%." }
+      ]
+    },
+    "correct_json": { "s1": true, "s2": true, "s3": true },
+    "explanation": "North: 120<135<150<160 (True). South Q1=200 is highest (True). East: 145 vs 90 is +61% > 50% (True).",
+    "source": "example"
+  }
+]

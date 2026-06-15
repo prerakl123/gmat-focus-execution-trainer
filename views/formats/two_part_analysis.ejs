@@ -1,0 +1,22 @@
+<div class="stem"><%= stem.text %></div>
+<%- include('../partials/stemmedia') %>
+<% var cols = (stem.columns || []); var rows = (options && options.rows ? options.rows : []); %>
+<table class="tpa-table">
+  <thead>
+    <tr>
+      <% cols.forEach(function(col){ %><th><%= col.label %></th><% }) %>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% rows.forEach(function(r){ %>
+      <tr>
+        <% cols.forEach(function(col){ %>
+          <td><input type="radio" name="<%= col.id %>" value="<%= r.id %>" /></td>
+        <% }) %>
+        <td style="text-align:left"><%= r.text %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<p class="small muted">Make exactly one selection in each column.</p>

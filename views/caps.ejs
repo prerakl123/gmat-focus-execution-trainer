@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+
+<h1>Time caps</h1>
+<p class="muted small">Caps are data. Edit a value here and the very next presented question uses it — no code change, no restart. Accuracy mode applies no cap.</p>
+
+<div class="panel">
+  <table class="stats">
+    <thead><tr><th>Type</th><th>Race (s)</th><th>Overspeed (s)</th></tr></thead>
+    <tbody>
+      <% qtypes.forEach(function(qt){ var c = byType[qt] || {}; %>
+        <tr>
+          <td><%= qtypeLabels[qt] %></td>
+          <td>
+            <form method="post" action="/caps" style="display:flex;gap:6px;justify-content:flex-end">
+              <input type="hidden" name="qtype" value="<%= qt %>" />
+              <input type="hidden" name="mode" value="race" />
+              <input type="number" name="cap_s" min="1" value="<%= c.race||'' %>" style="width:80px" />
+              <button class="btn small" type="submit">Save</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="/caps" style="display:flex;gap:6px;justify-content:flex-end">
+              <input type="hidden" name="qtype" value="<%= qt %>" />
+              <input type="hidden" name="mode" value="overspeed" />
+              <input type="number" name="cap_s" min="1" value="<%= c.overspeed||'' %>" style="width:80px" />
+              <button class="btn small" type="submit">Save</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<p class="small muted">API: <code>PATCH /api/caps</code> with JSON <code>{ "qtype": "...", "mode": "race", "cap_s": 110 }</code>.</p>
+
+<%- include('partials/foot') %>
